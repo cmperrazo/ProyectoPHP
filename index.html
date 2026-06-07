@@ -1,3 +1,12 @@
+<?php
+//barrera de seguridad
+session_start();
+if(!isset($_SESSION['admin_logged_in'])){
+    header("Location: login.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,21 +32,43 @@
                                 <select class="form-select" id="componente" name="componente" required>
                                     <option value="" disabled selected>Elija una opcion</option>
                                     <option value="procesador">Procesador Intel Core I7</option>
-                                    <option value="procesador">Memoria RAM 16GB DDR5</option>
-                                    <option value="procesador">Unidad SSD 1TB NVMe</option>
+                                    <option value="ram">Memoria RAM 16GB DDR5</option>
+                                    <option value="almacenamiento">Unidad SSD 1TB NVMe</option>
+                                    <option value="grafica">Tarjeta de Video RTX 4060</option>
+                                    <option value="monitor">Monitor Gamer 24" 165Hz</option>
+                                    <option value="perifericos">Combo Teclado y Mouse Mecánico</option>
+                                    <option value="fuente">Fuente de Poder 750W 80+ Gold</option>
                                 </select>
                             </div>
+
                             <div class="mb-3">
                                 <label form="cantidad" class="form-label">Cantidad Requerida</label>
                                 <input type="number" class="form-control" id="cantidad" name="cantidad" min="1" required>
                             </div>
-                            <div class="mb-3 form check">
-                                <input type="checkbox" class="form-check-input" id="institucional" name="institucional" value="1">
-                                <label class="form-check-label" for="institucional">
-                                    Aplicar descuento institucional (10%)
-                                </label>
+
+                            <div class="mb-3 form radio">
+                                <label class="form-label d-block"><strong>Seleccione el porcentaje de descuento:</strong></label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="descuento" id="desc15" value="15">
+                                    <label class="form-check-label" for="desc15">15%</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="descuento" id="desc20" value="20">
+                                    <label class="form-check-label" for="desc20">20%</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="descuento" id="desc25" value="25">
+                                    <label class="form-check-label" for="desc25">25%</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="descuento" id="desc50" value="50">
+                                    <label class="form-check-label" for="desc50">50%</label>
+                                </div>
                             </div>
+
                             <button type="submit" class="btn btn-primary w-100"> Procesar cotizacion</button>
+                            <!--boton para ir directamente al dashboard-->
+                            <a href="dashboard.php" class="btn btn-success w-100 mt-2">Ver Historial de Cotizaciones</a>
                         </form>
                     </div>
                 </div>
